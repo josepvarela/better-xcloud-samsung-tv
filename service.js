@@ -10,7 +10,7 @@ var crypto = require('crypto');
 var fs = require('fs');
 
 var HOST = (typeof process !== 'undefined' && process.env && process.env.BX_HOST) || '127.0.0.1';
-var WRAPPER_URL = 'https://raw.githubusercontent.com/arrietaoadrian/better-xcloud-samsung-tv/main/bx-wrapper.js';
+var WRAPPER_URL = 'https://raw.githubusercontent.com/josepvarela/better-xcloud-samsung-tv/main/bx-wrapper.js';
 var source = null;
 var busy = false;
 var attachedId = null;
@@ -78,18 +78,32 @@ function getJson(port, cb) {
 function findTarget(cb) {
     listenPorts(function (ports) {
         var i = 0;
-        (function tryNext() {
-            if (i >= ports.length) return cb(null);
+        var candidates = [];
+        function tryNextPort() {
+            if (i >= ports.length) {
+                // Only inject into the real Xbox play page, never TizenBrew's own UI.
+                for (var c = 0; c < candidates.length; c++) {
+                    if (/^https:\/\/www\.xbox\.com\/[^?#]*\/play(?:[/?#]|$)/i.test(candidates[c].url || '')) {
+                        return cb(candidates[c]);
+                    }
+                }
+                log('no se encontró una pestaña www.xbox.com/*/play');
+                return cb(null);
+            }
             var port = ports[i++];
             getJson(port, function (list) {
                 if (Object.prototype.toString.call(list) === '[object Array]') {
                     for (var k = 0; k < list.length; k++) {
-                        if (list[k].type === 'page') return cb({ port: port, id: list[k].id, url: list[k].url });
+                        var item = list[k];
+                        if (item && item.type === 'page' && item.id && item.url) {
+                            candidates.push({ port: port, id: item.id, url: item.url });
+                        }
                     }
                 }
-                tryNext();
+                tryNextPort();
             });
-        })();
+        }
+        tryNextPort();
     });
 }
 
