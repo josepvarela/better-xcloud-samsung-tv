@@ -20,7 +20,7 @@ Requisito: TV con [TizenBrew](https://github.com/reisxd/TizenBrew) y modo desarr
 1. TizenBrew → **Modules**
 2. Añadir módulo con:
    ```
-   https://github.com/arrietaoadrian/better-xcloud-samsung-tv
+   https://github.com/josepvarela/better-xcloud-samsung-tv
    ```
 3. Instalar. Aparece como **Better xCloud (region US)**.
 4. Desactiva/elimina el módulo `marcusvitalesilva-dot/tizenbrew-better-xcloud` para evitar conflictos.
