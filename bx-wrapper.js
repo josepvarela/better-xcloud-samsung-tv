@@ -1,6 +1,23 @@
 try{window.__bxEarly=true;}catch(e){}
 try{if(!window.BX_FLAGS)window.BX_FLAGS={};window.BX_FLAGS.DeviceInfo=Object.assign(window.BX_FLAGS.DeviceInfo||{},{deviceType:"tv"});}catch(e){}
-try{var __p={"BetterXcloud.server.bypassRestriction":"\"us\""};var __st=[window.localStorage,window.sessionStorage];for(var __i=0;__i<__st.length;__i++){var __s=__st[__i];for(var __k in __p){try{if(!__s.getItem(__k))__s.setItem(__k,__p[__k]);}catch(e){}}}}catch(e){}
+// Better xCloud 6.7.13 stores global preferences as one JSON object under "BetterXcloud".
+try{
+  var __prefs=JSON.parse(window.localStorage.getItem("BetterXcloud")||"{}");
+  __prefs["server.bypassRestriction"]="us";
+  __prefs["bx.locale"]="en-US";
+  window.localStorage.setItem("BetterXcloud",JSON.stringify(__prefs));
+}catch(e){}
+try{
+  window.addEventListener("DOMContentLoaded",function(){
+    try{
+      var b=document.createElement("div");
+      b.textContent="Better xCloud 6.7.13 · INYECTADO · US";
+      b.style.cssText="position:fixed;z-index:2147483647;top:8px;left:8px;padding:7px 11px;background:#087443;color:#fff;font: bold 13px Arial,sans-serif;border-radius:5px;opacity:.94;pointer-events:none";
+      (document.body||document.documentElement).appendChild(b);
+      setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b);},8000);
+    }catch(e){}
+  },{once:true});
+}catch(e){}
 try{var __env=null;Object.defineProperty(window,"env",{configurable:true,get:function(){return __env;},set:function(v){try{if(v&&typeof v==="object"&&("FORCE_REDIRECT_PRODUCTION_ORIGIN" in v))v.FORCE_REDIRECT_PRODUCTION_ORIGIN=false;}catch(e){}__env=v;try{Object.defineProperty(window,"env",{configurable:true,writable:true,value:v});}catch(e){}}});}catch(e){}
 try{var __noPlay=function(u){return /^https?:\/\/play\.xbox\.com/i.test(String(u));};var __loc=window.location;var __a=__loc.assign;var __r=__loc.replace;try{if(__a)__loc.assign=function(u){if(__noPlay(u))return;return __a.call(__loc,u);};}catch(e){}try{if(__r)__loc.replace=function(u){if(__noPlay(u))return;return __r.call(__loc,u);};}catch(e){}window.addEventListener("click",function(ev){var n=ev.target;while(n&&n.tagName!=="A")n=n.parentElement;if(n&&n.href&&__noPlay(n.href)){ev.preventDefault();ev.stopPropagation();}},true);}catch(e){}
 // ==UserScript==
