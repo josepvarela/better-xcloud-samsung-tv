@@ -1,10 +1,10 @@
 {
   "name": "tizenbrew-bx-region",
   "appName": "Better xCloud (region US)",
-  "version": "6.7.13-1",
-  "description": "Better xCloud 6.7.13 (redphx) para TizenBrew con bypass de region forzado a Estados Unidos",
+  "version": "6.7.13-4",
+  "description": "Better xCloud 6.7.13 for TizenBrew; Xbox-only DevTools injection with US region preference",
   "packageType": "mods",
-  "websiteURL": "https://www.xbox.com/es-MX/play",
+  "websiteURL": "https://www.xbox.com/en-US/play",
   "main": "bx-wrapper.js",
   "serviceFile": "service.js",
   "keys": [],
