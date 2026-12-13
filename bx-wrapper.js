@@ -18,8 +18,6 @@ try{
     }catch(e){}
   },{once:true});
 }catch(e){}
-try{var __env=null;Object.defineProperty(window,"env",{configurable:true,get:function(){return __env;},set:function(v){try{if(v&&typeof v==="object"&&("FORCE_REDIRECT_PRODUCTION_ORIGIN" in v))v.FORCE_REDIRECT_PRODUCTION_ORIGIN=false;}catch(e){}__env=v;try{Object.defineProperty(window,"env",{configurable:true,writable:true,value:v});}catch(e){}}});}catch(e){}
-try{var __noPlay=function(u){return /^https?:\/\/play\.xbox\.com/i.test(String(u));};var __loc=window.location;var __a=__loc.assign;var __r=__loc.replace;try{if(__a)__loc.assign=function(u){if(__noPlay(u))return;return __a.call(__loc,u);};}catch(e){}try{if(__r)__loc.replace=function(u){if(__noPlay(u))return;return __r.call(__loc,u);};}catch(e){}window.addEventListener("click",function(ev){var n=ev.target;while(n&&n.tagName!=="A")n=n.parentElement;if(n&&n.href&&__noPlay(n.href)){ev.preventDefault();ev.stopPropagation();}},true);}catch(e){}
 // ==UserScript==
 // @name         Better xCloud
 // @namespace    https://github.com/redphx
