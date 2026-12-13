@@ -79,14 +79,16 @@ function findTarget(cb) {
     listenPorts(function (ports) {
         var i = 0;
         var candidates = [];
+        function isXboxPlay(url) {
+            return /^https:\/\/(?:www\.)?xbox\.com\/[^?#]*\/play(?:[/?#]|$)/i.test(url || '') ||
+                   /^https:\/\/play\.xbox\.com(?:[/?#]|$)/i.test(url || '');
+        }
         function tryNextPort() {
             if (i >= ports.length) {
                 for (var c = 0; c < candidates.length; c++) {
-                    if (/^https:\/\/www\.xbox\.com\/[^?#]*\/play(?:[/?#]|$)/i.test(candidates[c].url || '')) {
-                        return cb(candidates[c]);
-                    }
+                    if (isXboxPlay(candidates[c].url)) return cb(candidates[c]);
                 }
-                log('no se encontró una pestaña www.xbox.com/*/play');
+                log('no se encontró una pestaña Xbox Cloud Gaming');
                 return cb(null);
             }
             var port = ports[i++];
